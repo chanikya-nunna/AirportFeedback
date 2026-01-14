@@ -1,0 +1,28 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+        maven { url "https://releases.jfrog.io/artifactory/libs-release" }
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+
+        // Fix for Expo EAS JFrog timeout
+        maven { url "https://releases.jfrog.io/artifactory/libs-release" }
+
+        // Fallback
+        maven { url "https://repo1.maven.org/maven2" }
+    }
+}
+
+rootProject.name = "AirportFeedback"
+
+include(":app")
